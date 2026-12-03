@@ -361,7 +361,7 @@ const cases = [
     }
   } finally { await browser.close(); }
   report.summary = { total: report.results.length, passed: report.results.filter(item => item.outcome === 'pass').length, violations: report.results.filter(item => item.outcome === 'requirement-violation').length, setupErrors: report.results.filter(item => item.outcome === 'setup-error').length };
-  await fs.writeFile(path.join(output, 'integrated-results.json'), JSON.stringify(report, null, 2) + '\n');
+  await fs.writeFile(path.join(output, 'results.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report.summary));
   process.exitCode = report.summary.setupErrors ? 2 : report.summary.violations ? 1 : 0;
 })().catch(error => { console.error(error); process.exitCode = 2; });

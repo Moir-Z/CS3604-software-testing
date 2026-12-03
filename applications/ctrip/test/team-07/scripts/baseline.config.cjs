@@ -8,6 +8,6 @@ module.exports = {
   workers: 1,
   retries: 0,
   timeout: 30000,
-  reporter: [['line'], ['json', { outputFile: path.join(runtime, 'integrated-baseline-results.json') }]],
+  reporter: [['line'], ['json', { outputFile: path.join(runtime, 'baseline-results.json') }]],
   outputDir: path.join(runtime, 'baseline-test-results')
 };

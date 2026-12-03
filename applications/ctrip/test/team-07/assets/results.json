@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T10:53:10.605Z",
+  "generatedAt": "2026-12-03T11:40:27.150Z",
   "baseURL": "http://127.0.0.1:3000",
-  "commit": "cfacdb1322043bbd3b34b90ac74ad65fef9595c7",
+  "commit": "b49a904f46601315de8effb3b8dbdb9033e27540",
   "node": "v24.14.1",
   "playwright": "1.65.2",
   "browser": "159.0.8154.6",
@@ -9,6 +9,368 @@
   "clock": "real elapsed time; application business date remains 2026-07-19",
   "results": [
     {
+      "case": "stale-booking-date",
+      "run": 1,
+      "requirements": [
+        "REQ-2.7",
+        "REQ-2.12"
+      ],
+      "expected": "Booking an already displayed fare must preserve that fare record identity, including its date.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "controlFlights": [
+          "Flight CZ3401"
+        ],
+        "displayedResultsDate": "Chengdu to Guangzhou · 2026-07-21 · Economy",
+        "editedDate": "2026-07-22",
+        "bookingLabel": "JD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy",
+        "bookingDate": "2026-07-22"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/book?flight=JD5162&date=2026-07-22&origin=Chengdu&destination=Guangzhou&cabin=Economy",
+      "outcome": "requirement-violation",
+      "assertion": "Selected July-21 JD5162 fare was booked as JD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy\n+ actual - expected\n\n+ '2026-07-22'\n- '2026-07-21'\n            ^\n"
+    },
+    {
+      "case": "monthly-past-date",
+      "run": 1,
+      "requirements": [
+        "REQ-2.3",
+        "REQ-2.8"
+      ],
+      "expected": "The July-18 date disabled before the July-19 business day must also be unavailable in Monthly fares.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "homePastDisabled": true,
+        "monthlyPastEnabled": true,
+        "selectedDeparture": "2026-07-18",
+        "resultText": "Home\n›\nFlight results\nFlight results\n\nChengdu to Guangzhou · 2026-07-18 · Economy\n\nOrigin\nDestination\nDeparture date\nCabin class\nEconomy\nBusiness\nFirst\nUpdate results\nSearch flights\n2026-07-19\nCheck fares\n2026-07-20\nCheck fares\n2026-07-21\n¥460\n2026-07-22\n¥320\n2026-07-23\nCheck fares\n2026-07-24\nCheck fares\n2026-07-18\nCheck fares\nMore dates\nNext week\nFilter flights\nSTOPS\nNonstop only\nAIRLINE\nAirline\nAll airlines\nChina Southern\nChina Eastern\nOther airline\nSORT BY\nPrice: low to high\nOn-time: high to low\nDeparture: earliest first\n\nTime and airport filters are available in the full search experience.\n\nNo flights found\n\nTry another route or date. The published schedule has no matching flight.\n\nModify search"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/flights?origin=Chengdu&destination=Guangzhou&date=2026-07-18&cabin=Economy&children=0",
+      "outcome": "requirement-violation",
+      "assertion": "Monthly fares exposes an enabled past date rejected by the homepage calendar\n\ntrue !== false\n"
+    },
+    {
+      "case": "airport-misrouting",
+      "run": 1,
+      "requirements": [
+        "REQ-9.2",
+        "REQ-9.3"
+      ],
+      "expected": "A city airport link should not open the airport identity of a different city; this oracle derives from link semantics.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "controlCity": "Chengdu",
+        "observations": [
+          {
+            "clickedCity": "Chongqing",
+            "target": "#/airports/beijing",
+            "location": "Beijing",
+            "heading": "Beijing Capital Airport",
+            "url": "http://127.0.0.1:3000/#/airports/beijing"
+          },
+          {
+            "clickedCity": "Changchun",
+            "target": "#/airports/beijing",
+            "location": "Beijing",
+            "heading": "Beijing Capital Airport",
+            "url": "http://127.0.0.1:3000/#/airports/beijing"
+          }
+        ],
+        "oracleQualification": "REQ-9.2 names links; unlisted Chongqing/Changchun airport details are not specified. City identity is inferred from the link label."
+      },
+      "pageURL": "http://127.0.0.1:3000/#/airports/beijing",
+      "outcome": "requirement-violation",
+      "assertion": "Chongqing link opened Beijing Capital Airport in Beijing\n+ actual - expected\n\n+ 'Beijing'\n- 'Chongqing'\n"
+    },
+    {
+      "case": "contact-feedback",
+      "run": 1,
+      "requirements": [
+        "REQ-3.5",
+        "REQ-3.8"
+      ],
+      "expected": "Invalid contact-phone feedback belongs in the named Contact information validation region.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "personal.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "enteredMobile": "1380000001",
+        "contactAlerts": [],
+        "passengerAlerts": [],
+        "globalAlerts": [
+          "Enter a valid contact mobile number"
+        ],
+        "submitAreaFeedback": "Enter a valid contact mobile number"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/book?flight=JD5162&date=2026-07-21&origin=Chengdu&destination=Guangzhou&cabin=Economy",
+      "outcome": "requirement-violation",
+      "assertion": "Contact validation feedback appeared outside the named Contact information region"
+    },
+    {
+      "case": "paid-voucher",
+      "run": 1,
+      "requirements": [
+        "REQ-8.3",
+        "REQ-3.9"
+      ],
+      "expected": "A current-owner newly paid JD5162 order without a voucher application should be listed with the equivalent eligible seed order.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "vouchers.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "personal.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "orders.create",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "orders.get",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "orders.pay",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "vouchers.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "seedNumber": "CTRIP20260721005",
+        "createdNumber": "CTRIP20260719790",
+        "paymentStatus": "Payment successful",
+        "initiallyListed": false,
+        "listedAfterHistory": false,
+        "seedListed": true,
+        "pendingText": "Pending vouchers\nView more orders from the past year\nCTRIP20260721005\nJD5162 · Chengdu → Guangzhou\nPaid 2026-07-19\nEligible for reimbursement"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/vouchers",
+      "outcome": "requirement-violation",
+      "assertion": "Paid order CTRIP20260719790 missing from Pending vouchers; seed CTRIP20260721005 is present"
+    },
+    {
       "case": "sms-replay",
       "run": 1,
       "requirements": [
@@ -151,15 +513,15 @@
       "pageErrors": [],
       "actual": {
         "orderNumber": "CTRIP20260721001",
-        "initialText": "23:56:31",
-        "beforeText": "23:56:26",
-        "afterText": "23:56:31",
-        "beforeSeconds": 86186,
-        "afterSeconds": 86191
+        "initialText": "23:09:09",
+        "beforeText": "23:09:04",
+        "afterText": "23:09:09",
+        "beforeSeconds": 83344,
+        "afterSeconds": 83349
       },
       "pageURL": "http://127.0.0.1:3000/#/orders",
       "outcome": "requirement-violation",
-      "assertion": "Elapsed-time violation: 23:56:26 increased to 23:56:31 after filtering the same order"
+      "assertion": "Elapsed-time violation: 23:09:04 increased to 23:09:09 after filtering the same order"
     },
     {
       "case": "return-date",
@@ -186,6 +548,368 @@
       "pageURL": "http://127.0.0.1:3000/",
       "outcome": "requirement-violation",
       "assertion": "Date invariant violation: departure 2026-07-26, return 2026-07-25, duration -1 days, no validation alert"
+    },
+    {
+      "case": "stale-booking-date",
+      "run": 2,
+      "requirements": [
+        "REQ-2.7",
+        "REQ-2.12"
+      ],
+      "expected": "Booking an already displayed fare must preserve that fare record identity, including its date.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "controlFlights": [
+          "Flight CZ3401"
+        ],
+        "displayedResultsDate": "Chengdu to Guangzhou · 2026-07-21 · Economy",
+        "editedDate": "2026-07-22",
+        "bookingLabel": "JD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy",
+        "bookingDate": "2026-07-22"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/book?flight=JD5162&date=2026-07-22&origin=Chengdu&destination=Guangzhou&cabin=Economy",
+      "outcome": "requirement-violation",
+      "assertion": "Selected July-21 JD5162 fare was booked as JD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy\n+ actual - expected\n\n+ '2026-07-22'\n- '2026-07-21'\n            ^\n"
+    },
+    {
+      "case": "monthly-past-date",
+      "run": 2,
+      "requirements": [
+        "REQ-2.3",
+        "REQ-2.8"
+      ],
+      "expected": "The July-18 date disabled before the July-19 business day must also be unavailable in Monthly fares.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "homePastDisabled": true,
+        "monthlyPastEnabled": true,
+        "selectedDeparture": "2026-07-18",
+        "resultText": "Home\n›\nFlight results\nFlight results\n\nChengdu to Guangzhou · 2026-07-18 · Economy\n\nOrigin\nDestination\nDeparture date\nCabin class\nEconomy\nBusiness\nFirst\nUpdate results\nSearch flights\n2026-07-19\nCheck fares\n2026-07-20\nCheck fares\n2026-07-21\n¥460\n2026-07-22\n¥320\n2026-07-23\nCheck fares\n2026-07-24\nCheck fares\n2026-07-18\nCheck fares\nMore dates\nNext week\nFilter flights\nSTOPS\nNonstop only\nAIRLINE\nAirline\nAll airlines\nChina Southern\nChina Eastern\nOther airline\nSORT BY\nPrice: low to high\nOn-time: high to low\nDeparture: earliest first\n\nTime and airport filters are available in the full search experience.\n\nNo flights found\n\nTry another route or date. The published schedule has no matching flight.\n\nModify search"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/flights?origin=Chengdu&destination=Guangzhou&date=2026-07-18&cabin=Economy&children=0",
+      "outcome": "requirement-violation",
+      "assertion": "Monthly fares exposes an enabled past date rejected by the homepage calendar\n\ntrue !== false\n"
+    },
+    {
+      "case": "airport-misrouting",
+      "run": 2,
+      "requirements": [
+        "REQ-9.2",
+        "REQ-9.3"
+      ],
+      "expected": "A city airport link should not open the airport identity of a different city; this oracle derives from link semantics.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "controlCity": "Chengdu",
+        "observations": [
+          {
+            "clickedCity": "Chongqing",
+            "target": "#/airports/beijing",
+            "location": "Beijing",
+            "heading": "Beijing Capital Airport",
+            "url": "http://127.0.0.1:3000/#/airports/beijing"
+          },
+          {
+            "clickedCity": "Changchun",
+            "target": "#/airports/beijing",
+            "location": "Beijing",
+            "heading": "Beijing Capital Airport",
+            "url": "http://127.0.0.1:3000/#/airports/beijing"
+          }
+        ],
+        "oracleQualification": "REQ-9.2 names links; unlisted Chongqing/Changchun airport details are not specified. City identity is inferred from the link label."
+      },
+      "pageURL": "http://127.0.0.1:3000/#/airports/beijing",
+      "outcome": "requirement-violation",
+      "assertion": "Chongqing link opened Beijing Capital Airport in Beijing\n+ actual - expected\n\n+ 'Beijing'\n- 'Chongqing'\n"
+    },
+    {
+      "case": "contact-feedback",
+      "run": 2,
+      "requirements": [
+        "REQ-3.5",
+        "REQ-3.8"
+      ],
+      "expected": "Invalid contact-phone feedback belongs in the named Contact information validation region.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "personal.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "enteredMobile": "1380000001",
+        "contactAlerts": [],
+        "passengerAlerts": [],
+        "globalAlerts": [
+          "Enter a valid contact mobile number"
+        ],
+        "submitAreaFeedback": "Enter a valid contact mobile number"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/book?flight=JD5162&date=2026-07-21&origin=Chengdu&destination=Guangzhou&cabin=Economy",
+      "outcome": "requirement-violation",
+      "assertion": "Contact validation feedback appeared outside the named Contact information region"
+    },
+    {
+      "case": "paid-voucher",
+      "run": 2,
+      "requirements": [
+        "REQ-8.3",
+        "REQ-3.9"
+      ],
+      "expected": "A current-owner newly paid JD5162 order without a voucher application should be listed with the equivalent eligible seed order.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "vouchers.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "personal.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "orders.create",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "orders.get",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "orders.pay",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "vouchers.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "seedNumber": "CTRIP20260721005",
+        "createdNumber": "CTRIP20260719736",
+        "paymentStatus": "Payment successful",
+        "initiallyListed": false,
+        "listedAfterHistory": false,
+        "seedListed": true,
+        "pendingText": "Pending vouchers\nView more orders from the past year\nCTRIP20260721005\nJD5162 · Chengdu → Guangzhou\nPaid 2026-07-19\nEligible for reimbursement"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/vouchers",
+      "outcome": "requirement-violation",
+      "assertion": "Paid order CTRIP20260719736 missing from Pending vouchers; seed CTRIP20260721005 is present"
     },
     {
       "case": "sms-replay",
@@ -330,15 +1054,15 @@
       "pageErrors": [],
       "actual": {
         "orderNumber": "CTRIP20260721001",
-        "initialText": "23:56:23",
-        "beforeText": "23:56:18",
-        "afterText": "23:56:23",
-        "beforeSeconds": 86178,
-        "afterSeconds": 86183
+        "initialText": "23:08:58",
+        "beforeText": "23:08:53",
+        "afterText": "23:08:58",
+        "beforeSeconds": 83333,
+        "afterSeconds": 83338
       },
       "pageURL": "http://127.0.0.1:3000/#/orders",
       "outcome": "requirement-violation",
-      "assertion": "Elapsed-time violation: 23:56:18 increased to 23:56:23 after filtering the same order"
+      "assertion": "Elapsed-time violation: 23:08:53 increased to 23:08:58 after filtering the same order"
     },
     {
       "case": "return-date",
@@ -365,6 +1089,368 @@
       "pageURL": "http://127.0.0.1:3000/",
       "outcome": "requirement-violation",
       "assertion": "Date invariant violation: departure 2026-07-26, return 2026-07-25, duration -1 days, no validation alert"
+    },
+    {
+      "case": "stale-booking-date",
+      "run": 3,
+      "requirements": [
+        "REQ-2.7",
+        "REQ-2.12"
+      ],
+      "expected": "Booking an already displayed fare must preserve that fare record identity, including its date.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "controlFlights": [
+          "Flight CZ3401"
+        ],
+        "displayedResultsDate": "Chengdu to Guangzhou · 2026-07-21 · Economy",
+        "editedDate": "2026-07-22",
+        "bookingLabel": "JD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy",
+        "bookingDate": "2026-07-22"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/book?flight=JD5162&date=2026-07-22&origin=Chengdu&destination=Guangzhou&cabin=Economy",
+      "outcome": "requirement-violation",
+      "assertion": "Selected July-21 JD5162 fare was booked as JD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy\n+ actual - expected\n\n+ '2026-07-22'\n- '2026-07-21'\n            ^\n"
+    },
+    {
+      "case": "monthly-past-date",
+      "run": 3,
+      "requirements": [
+        "REQ-2.3",
+        "REQ-2.8"
+      ],
+      "expected": "The July-18 date disabled before the July-19 business day must also be unavailable in Monthly fares.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "homePastDisabled": true,
+        "monthlyPastEnabled": true,
+        "selectedDeparture": "2026-07-18",
+        "resultText": "Home\n›\nFlight results\nFlight results\n\nChengdu to Guangzhou · 2026-07-18 · Economy\n\nOrigin\nDestination\nDeparture date\nCabin class\nEconomy\nBusiness\nFirst\nUpdate results\nSearch flights\n2026-07-19\nCheck fares\n2026-07-20\nCheck fares\n2026-07-21\n¥460\n2026-07-22\n¥320\n2026-07-23\nCheck fares\n2026-07-24\nCheck fares\n2026-07-18\nCheck fares\nMore dates\nNext week\nFilter flights\nSTOPS\nNonstop only\nAIRLINE\nAirline\nAll airlines\nChina Southern\nChina Eastern\nOther airline\nSORT BY\nPrice: low to high\nOn-time: high to low\nDeparture: earliest first\n\nTime and airport filters are available in the full search experience.\n\nNo flights found\n\nTry another route or date. The published schedule has no matching flight.\n\nModify search"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/flights?origin=Chengdu&destination=Guangzhou&date=2026-07-18&cabin=Economy&children=0",
+      "outcome": "requirement-violation",
+      "assertion": "Monthly fares exposes an enabled past date rejected by the homepage calendar\n\ntrue !== false\n"
+    },
+    {
+      "case": "airport-misrouting",
+      "run": 3,
+      "requirements": [
+        "REQ-9.2",
+        "REQ-9.3"
+      ],
+      "expected": "A city airport link should not open the airport identity of a different city; this oracle derives from link semantics.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "controlCity": "Chengdu",
+        "observations": [
+          {
+            "clickedCity": "Chongqing",
+            "target": "#/airports/beijing",
+            "location": "Beijing",
+            "heading": "Beijing Capital Airport",
+            "url": "http://127.0.0.1:3000/#/airports/beijing"
+          },
+          {
+            "clickedCity": "Changchun",
+            "target": "#/airports/beijing",
+            "location": "Beijing",
+            "heading": "Beijing Capital Airport",
+            "url": "http://127.0.0.1:3000/#/airports/beijing"
+          }
+        ],
+        "oracleQualification": "REQ-9.2 names links; unlisted Chongqing/Changchun airport details are not specified. City identity is inferred from the link label."
+      },
+      "pageURL": "http://127.0.0.1:3000/#/airports/beijing",
+      "outcome": "requirement-violation",
+      "assertion": "Chongqing link opened Beijing Capital Airport in Beijing\n+ actual - expected\n\n+ 'Beijing'\n- 'Chongqing'\n"
+    },
+    {
+      "case": "contact-feedback",
+      "run": 3,
+      "requirements": [
+        "REQ-3.5",
+        "REQ-3.8"
+      ],
+      "expected": "Invalid contact-phone feedback belongs in the named Contact information validation region.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000010"
+        },
+        {
+          "action": "personal.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "enteredMobile": "1380000001",
+        "contactAlerts": [],
+        "passengerAlerts": [],
+        "globalAlerts": [
+          "Enter a valid contact mobile number"
+        ],
+        "submitAreaFeedback": "Enter a valid contact mobile number"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/book?flight=JD5162&date=2026-07-21&origin=Chengdu&destination=Guangzhou&cabin=Economy",
+      "outcome": "requirement-violation",
+      "assertion": "Contact validation feedback appeared outside the named Contact information region"
+    },
+    {
+      "case": "paid-voucher",
+      "run": 3,
+      "requirements": [
+        "REQ-8.3",
+        "REQ-3.9"
+      ],
+      "expected": "A current-owner newly paid JD5162 order without a voucher application should be listed with the equivalent eligible seed order.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "vouchers.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "personal.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "orders.create",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "orders.get",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "orders.pay",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000029"
+        },
+        {
+          "action": "vouchers.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "seedNumber": "CTRIP20260721005",
+        "createdNumber": "CTRIP20260719570",
+        "paymentStatus": "Payment successful",
+        "initiallyListed": false,
+        "listedAfterHistory": false,
+        "seedListed": true,
+        "pendingText": "Pending vouchers\nView more orders from the past year\nCTRIP20260721005\nJD5162 · Chengdu → Guangzhou\nPaid 2026-07-19\nEligible for reimbursement"
+      },
+      "pageURL": "http://127.0.0.1:3000/#/vouchers",
+      "outcome": "requirement-violation",
+      "assertion": "Paid order CTRIP20260719570 missing from Pending vouchers; seed CTRIP20260721005 is present"
     },
     {
       "case": "sms-replay",
@@ -509,15 +1595,15 @@
       "pageErrors": [],
       "actual": {
         "orderNumber": "CTRIP20260721001",
-        "initialText": "23:56:16",
-        "beforeText": "23:56:11",
-        "afterText": "23:56:16",
-        "beforeSeconds": 86171,
-        "afterSeconds": 86176
+        "initialText": "23:08:47",
+        "beforeText": "23:08:42",
+        "afterText": "23:08:47",
+        "beforeSeconds": 83322,
+        "afterSeconds": 83327
       },
       "pageURL": "http://127.0.0.1:3000/#/orders",
       "outcome": "requirement-violation",
-      "assertion": "Elapsed-time violation: 23:56:11 increased to 23:56:16 after filtering the same order"
+      "assertion": "Elapsed-time violation: 23:08:42 increased to 23:08:47 after filtering the same order"
     },
     {
       "case": "return-date",
@@ -547,9 +1633,9 @@
     }
   ],
   "summary": {
-    "total": 9,
+    "total": 24,
     "passed": 0,
-    "violations": 9,
+    "violations": 24,
     "setupErrors": 0
   }
 }
