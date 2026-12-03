@@ -75,17 +75,3 @@ node .\applications\ctrip\test\team-07\scripts\reproduce.cjs --base-url http://1
 退出码 0 表示需求断言全部通过；1 表示观察到违背断言的行为；2 表示环境或准备阶段错误。当前实现会触发用例断言，正常复现时返回 1。
 
 全部前置状态通过公开 UI 建立，API 仅作观测。凭证用例会创建并模拟支付新的教学订单，不修改种子单或直接编辑数据库。
-
-## 验证记录
-
-- 八条用例各执行三次，共 24 次触发断言，准备阶段错误 0 次：[results.json](assets/results.json)。
-- 相关 baseline 子集：28/31 通过。两条凭证用例和一条机场巴士用例因页面缺少其定位所需的 Record 语义身份而失败：[baseline-summary.json](assets/baseline-summary.json)。这些失败未作为新增测试计数。
-
-使用相同环境变量，在仓库根目录运行 baseline 对照：
-
-```powershell
-$env:BASE_URL = 'http://127.0.0.1:3000'
-node .\.local-runtime\team-07\node_modules\@playwright\test\cli.js test --config .\applications\ctrip\test\team-07\scripts\baseline.config.cjs
-```
-
-该配置只选择相关的 31 条测试，报告写入 `.local-runtime/team-07/`；不是全仓库测试。上述三条失败会使命令返回非零。
