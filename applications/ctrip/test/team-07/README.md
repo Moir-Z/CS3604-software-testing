@@ -2,7 +2,7 @@
 
 ## 组员
 
-张宇涵、史浩廷、雷博琛。课程网站组长用户名：Moir_HH。
+张宇涵、史浩廷、雷博琛。
 
 ## 测试用例
 
@@ -89,9 +89,3 @@ node .\.local-runtime\team-07\node_modules\@playwright\test\cli.js test --config
 ```
 
 该配置只选择相关的 31 条测试，报告写入 `.local-runtime/team-07/`；不是全仓库测试。上述三条失败会使命令返回非零。
-
-## PR 信息
-
-标题：`[Ctrip][Team 07] Add fault-revealing tests`。
-
-提交目标：`code-philia/CS3604-software-testing` 的 `main`。提交范围仅为本组测试目录，不包含应用修复、依赖、构建产物或运行数据库。
