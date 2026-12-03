@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "cfacdb1322043bbd3b34b90ac74ad65fef9595c7",
+  "application": "Ctrip",
+  "selectedRequirementFiles": [
+    "REQ-1.4.spec.ts",
+    "REQ-1.8.spec.ts",
+    "REQ-1.13.spec.ts",
+    "REQ-2.3.spec.ts",
+    "REQ-4.2.spec.ts"
+  ],
+  "stats": {
+    "startTime": "2026-12-03T10:57:54.768Z",
+    "duration": 7089.528,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "scope": "Relevant original baseline subset only; no application source or baseline files modified.",
+  "command": "node .local-runtime/team-07/node_modules/@playwright/test/cli.js test --config applications/ctrip/test/team-07/scripts/baseline.config.cjs"
+}

@@ -1,0 +1,555 @@
+{
+  "generatedAt": "2026-12-03T10:53:10.605Z",
+  "baseURL": "http://127.0.0.1:3000",
+  "commit": "cfacdb1322043bbd3b34b90ac74ad65fef9595c7",
+  "node": "v24.14.1",
+  "playwright": "1.65.2",
+  "browser": "159.0.8154.6",
+  "timezone": "Asia/Shanghai",
+  "clock": "real elapsed time; application business date remains 2026-07-19",
+  "results": [
+    {
+      "case": "sms-replay",
+      "run": 1,
+      "requirements": [
+        "REQ-1.4",
+        "REQ-1.13",
+        "REQ-1.8"
+      ],
+      "expected": "A new SMS-login attempt without Send code remains signed out, even if a previous attempt sent a code.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 400,
+          "error": "Send a verification code first",
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.send_code",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "auth.logout",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "initialNoSendRejected": true,
+        "secondAttemptSentCode": false,
+        "authenticated": true,
+        "mobileFormVisible": false
+      },
+      "pageURL": "http://127.0.0.1:3000/#/",
+      "outcome": "requirement-violation",
+      "assertion": "REQ-1.13 violation: a previous-attempt SMS code authenticated a new unsent attempt\n\ntrue !== false\n"
+    },
+    {
+      "case": "countdown-reset",
+      "run": 1,
+      "requirements": [
+        "REQ-4.2",
+        "REQ-4.4"
+      ],
+      "expected": "Filtering the same unpaid order cannot increase its remaining payment duration.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "orders.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "orderNumber": "CTRIP20260721001",
+        "initialText": "23:56:31",
+        "beforeText": "23:56:26",
+        "afterText": "23:56:31",
+        "beforeSeconds": 86186,
+        "afterSeconds": 86191
+      },
+      "pageURL": "http://127.0.0.1:3000/#/orders",
+      "outcome": "requirement-violation",
+      "assertion": "Elapsed-time violation: 23:56:26 increased to 23:56:31 after filtering the same order"
+    },
+    {
+      "case": "return-date",
+      "run": 1,
+      "requirements": [
+        "REQ-2.3"
+      ],
+      "expected": "Changing departure beyond the selected return must not silently retain an accepted return-before-departure combination.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "departure": "2026-07-26",
+        "returnDate": "2026-07-25",
+        "duration": "-1 days",
+        "alerts": []
+      },
+      "pageURL": "http://127.0.0.1:3000/",
+      "outcome": "requirement-violation",
+      "assertion": "Date invariant violation: departure 2026-07-26, return 2026-07-25, duration -1 days, no validation alert"
+    },
+    {
+      "case": "sms-replay",
+      "run": 2,
+      "requirements": [
+        "REQ-1.4",
+        "REQ-1.13",
+        "REQ-1.8"
+      ],
+      "expected": "A new SMS-login attempt without Send code remains signed out, even if a previous attempt sent a code.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 400,
+          "error": "Send a verification code first",
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.send_code",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "auth.logout",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "initialNoSendRejected": true,
+        "secondAttemptSentCode": false,
+        "authenticated": true,
+        "mobileFormVisible": false
+      },
+      "pageURL": "http://127.0.0.1:3000/#/",
+      "outcome": "requirement-violation",
+      "assertion": "REQ-1.13 violation: a previous-attempt SMS code authenticated a new unsent attempt\n\ntrue !== false\n"
+    },
+    {
+      "case": "countdown-reset",
+      "run": 2,
+      "requirements": [
+        "REQ-4.2",
+        "REQ-4.4"
+      ],
+      "expected": "Filtering the same unpaid order cannot increase its remaining payment duration.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "orders.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "orderNumber": "CTRIP20260721001",
+        "initialText": "23:56:23",
+        "beforeText": "23:56:18",
+        "afterText": "23:56:23",
+        "beforeSeconds": 86178,
+        "afterSeconds": 86183
+      },
+      "pageURL": "http://127.0.0.1:3000/#/orders",
+      "outcome": "requirement-violation",
+      "assertion": "Elapsed-time violation: 23:56:18 increased to 23:56:23 after filtering the same order"
+    },
+    {
+      "case": "return-date",
+      "run": 2,
+      "requirements": [
+        "REQ-2.3"
+      ],
+      "expected": "Changing departure beyond the selected return must not silently retain an accepted return-before-departure combination.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "departure": "2026-07-26",
+        "returnDate": "2026-07-25",
+        "duration": "-1 days",
+        "alerts": []
+      },
+      "pageURL": "http://127.0.0.1:3000/",
+      "outcome": "requirement-violation",
+      "assertion": "Date invariant violation: departure 2026-07-26, return 2026-07-25, duration -1 days, no validation alert"
+    },
+    {
+      "case": "sms-replay",
+      "run": 3,
+      "requirements": [
+        "REQ-1.4",
+        "REQ-1.13",
+        "REQ-1.8"
+      ],
+      "expected": "A new SMS-login attempt without Send code remains signed out, even if a previous attempt sent a code.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 400,
+          "error": "Send a verification code first",
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.send_code",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "auth.logout",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_sms",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000041"
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "initialNoSendRejected": true,
+        "secondAttemptSentCode": false,
+        "authenticated": true,
+        "mobileFormVisible": false
+      },
+      "pageURL": "http://127.0.0.1:3000/#/",
+      "outcome": "requirement-violation",
+      "assertion": "REQ-1.13 violation: a previous-attempt SMS code authenticated a new unsent attempt\n\ntrue !== false\n"
+    },
+    {
+      "case": "countdown-reset",
+      "run": 3,
+      "requirements": [
+        "REQ-4.2",
+        "REQ-4.4"
+      ],
+      "expected": "Filtering the same unpaid order cannot increase its remaining payment duration.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        },
+        {
+          "action": "auth.login_password",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": "13800000012"
+        },
+        {
+          "action": "orders.list",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "orderNumber": "CTRIP20260721001",
+        "initialText": "23:56:16",
+        "beforeText": "23:56:11",
+        "afterText": "23:56:16",
+        "beforeSeconds": 86171,
+        "afterSeconds": 86176
+      },
+      "pageURL": "http://127.0.0.1:3000/#/orders",
+      "outcome": "requirement-violation",
+      "assertion": "Elapsed-time violation: 23:56:11 increased to 23:56:16 after filtering the same order"
+    },
+    {
+      "case": "return-date",
+      "run": 3,
+      "requirements": [
+        "REQ-2.3"
+      ],
+      "expected": "Changing departure beyond the selected return must not silently retain an accepted return-before-departure combination.",
+      "network": [
+        {
+          "action": "bootstrap",
+          "status": 200,
+          "error": null,
+          "returnedUserMobile": null
+        }
+      ],
+      "pageErrors": [],
+      "actual": {
+        "departure": "2026-07-26",
+        "returnDate": "2026-07-25",
+        "duration": "-1 days",
+        "alerts": []
+      },
+      "pageURL": "http://127.0.0.1:3000/",
+      "outcome": "requirement-violation",
+      "assertion": "Date invariant violation: departure 2026-07-26, return 2026-07-25, duration -1 days, no validation alert"
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "passed": 0,
+    "violations": 9,
+    "setupErrors": 0
+  }
+}
