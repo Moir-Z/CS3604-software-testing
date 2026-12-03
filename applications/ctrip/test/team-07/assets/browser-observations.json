@@ -1,0 +1,103 @@
+{
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "time_zone": "Asia/Shanghai",
+  "business_clock": "2026-07-19T08:00:00+08:00",
+  "runs": [
+    {
+      "01-booking-date": {
+        "booking_heading": "Book flight\n\nJD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy",
+        "updated_search_date": "2026-07-22",
+        "updated_list": [
+          "Flight CZ3401"
+        ]
+      },
+      "02-round-trip": {
+        "initial": {
+          "departure": "2026-07-21",
+          "return": "2026-07-25",
+          "duration": "4 days"
+        },
+        "after_change": {
+          "departure": "2026-07-26",
+          "return": "2026-07-25",
+          "duration": "-1 days"
+        },
+        "after_search": "Flight results\n\nChengdu to Guangzhou · 2026-07-26 · Economy"
+      },
+      "03-monthly-fares": {
+        "home_2026_07_18_disabled": true,
+        "monthly_2026_07_18_enabled": true,
+        "selected_departure": "2026-07-18",
+        "result_heading": "No flights found"
+      },
+      "04-airport-links": [
+        {
+          "clicked_link": "Chengdu",
+          "link_target": "#/airports/chengdu",
+          "opened_route": "/airports/chengdu",
+          "heading": "Chengdu Tianfu Airport"
+        },
+        {
+          "clicked_link": "Chongqing",
+          "link_target": "#/airports/beijing",
+          "opened_route": "/airports/beijing",
+          "heading": "Beijing Capital Airport"
+        },
+        {
+          "clicked_link": "Changchun",
+          "link_target": "#/airports/beijing",
+          "opened_route": "/airports/beijing",
+          "heading": "Beijing Capital Airport"
+        }
+      ]
+    },
+    {
+      "01-booking-date": {
+        "booking_heading": "Book flight\n\nJD5162 · Chengdu → Guangzhou · 2026-07-22 · Economy",
+        "updated_search_date": "2026-07-22",
+        "updated_list": [
+          "Flight CZ3401"
+        ]
+      },
+      "02-round-trip": {
+        "initial": {
+          "departure": "2026-07-21",
+          "return": "2026-07-25",
+          "duration": "4 days"
+        },
+        "after_change": {
+          "departure": "2026-07-26",
+          "return": "2026-07-25",
+          "duration": "-1 days"
+        },
+        "after_search": "Flight results\n\nChengdu to Guangzhou · 2026-07-26 · Economy"
+      },
+      "03-monthly-fares": {
+        "home_2026_07_18_disabled": true,
+        "monthly_2026_07_18_enabled": true,
+        "selected_departure": "2026-07-18",
+        "result_heading": "No flights found"
+      },
+      "04-airport-links": [
+        {
+          "clicked_link": "Chengdu",
+          "link_target": "#/airports/chengdu",
+          "opened_route": "/airports/chengdu",
+          "heading": "Chengdu Tianfu Airport"
+        },
+        {
+          "clicked_link": "Chongqing",
+          "link_target": "#/airports/beijing",
+          "opened_route": "/airports/beijing",
+          "heading": "Beijing Capital Airport"
+        },
+        {
+          "clicked_link": "Changchun",
+          "link_target": "#/airports/beijing",
+          "opened_route": "/airports/beijing",
+          "heading": "Beijing Capital Airport"
+        }
+      ]
+    }
+  ]
+}
