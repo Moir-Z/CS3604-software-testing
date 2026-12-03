@@ -71,3 +71,23 @@ node .\applications\ctrip\test\team-07\scripts\reproduce.cjs --base-url http://1
 ```
 
 当前实现预期退出码为 1。若前置种子订单已不再待付款，脚本会以准备阶段错误退出，不会将它误报为缺陷复现。
+
+## 整合后的截图与分析
+
+初次本地提交表格与截图仍保留在上文；下面是三分支整合后的新观测，同样只等待真实流逝时间。
+
+| 轮次 | 切换前 | 切换后 |
+| --- | --- | --- |
+| 1 | 23:09:04 | 23:09:09 |
+| 2 | 23:08:53 | 23:08:58 |
+| 3 | 23:08:42 | 23:08:47 |
+
+**切换前：** 在 All orders 中等待 5 秒，记录订单 CTRIP20260721001 的值。
+
+![标签切换前，同一订单的倒计时已降低](assets/countdown-reset-before.png)
+
+**切换后：** Pending payment 中的同一业务编号回到缓存初值。两个截图的差异是标签筛选，未执行付款、续期或后台编辑。
+
+![切换筛选标签后倒计时回涨](assets/countdown-reset-actual.png)
+
+重绘重新设置 `started`，而缓存的 `remaining_seconds` 没有扣除此前已经经过的时间。该分析解释了为什么切换不会改变服务器过期时间，却能使界面计时回涨。新观测见 [integrated-results.json](assets/integrated-results.json) 的 `countdown-reset`。

@@ -17,5 +17,8 @@
     "flaky": 0
   },
   "scope": "Relevant original baseline subset only; no application source or baseline files modified.",
-  "command": "node .local-runtime/team-07/node_modules/@playwright/test/cli.js test --config applications/ctrip/test/team-07/scripts/baseline.config.cjs"
+  "command": "node .local-runtime/team-07/node_modules/@playwright/test/cli.js test --config applications/ctrip/test/team-07/scripts/baseline.config.cjs",
+  "historical": true,
+  "configurationAtCommit": "412fc12ae258825ad8b9f543b6bef3da79e0c9b9",
+  "note": "Historical 15-test subset. The current baseline.config.cjs expands the selection to 31; this prior result is retained without changing its recorded statistics."
 }

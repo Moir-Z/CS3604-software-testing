@@ -59,3 +59,21 @@ node .\applications\ctrip\test\team-07\scripts\reproduce.cjs --base-url http://1
 ```
 
 当前实现预期退出码为 1。脚本将清空或调整日期、以及出现明确校验提示均视为满足约束的可接受结果，不绑定一种特定交互设计。
+
+## 三个来源的合并与截图分析
+
+本问题同时存在于本地测试、`codex/ctrip-requirement-tests/02-round-trip.md` 和 `team-07/ctrip-tests/black-box-01.md`，合并后只计一条。整合环境再次复验 3/3，记录见 [integrated-results.json](assets/integrated-results.json) 的 `return-date`。
+
+**合法状态对照：** 同一表单中，21 日出发、25 日返回显示 4 days。
+
+![变更前的合法往返日期](assets/return-date-before.png)
+
+**只改变出发日期：** 去程变为 26 日，但返程仍是 25 日，直接计算出 -1 days，没有可见校验提示。
+
+![修改出发日期后出现逆序行程](assets/return-date-actual.png)
+
+**另一个分支记录的提交结果：** 原始路径点击 Search flights 后进入 7 月 26 日结果页，没有在提交时阻止该组合。此图来自该分支的 Edge 复验，不冒充本次 Chromium 三轮中的额外操作。
+
+![原分支点击搜索后仍进入 7 月 26 日结果](assets/round-trip-result.png)
+
+[另一分支的独立截图](assets/01-return-date.png) 也保留。根因是出发日期更新只修改 `quickState.depart`，没有重新校验已选 `ret`；日期关系仅在打开返程日历时限制可点按钮，因此反过来编辑出发日期会绕过它。

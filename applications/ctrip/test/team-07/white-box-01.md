@@ -66,3 +66,17 @@ node .\applications\ctrip\test\team-07\scripts\reproduce.cjs --base-url http://1
 ```
 
 当前实现预期退出码为 1。所有业务动作均通过公开 UI 执行；网络记录只作观测。
+
+## 整合后的截图与分析
+
+整合环境再次独立复验 3/3。新结果见 [integrated-results.json](assets/integrated-results.json) 的 `sms-replay`，初次本地提交的 `results.json` 与原图继续保留。
+
+**提交前：新尝试尚未发送。** 表单已有手机与验证码，但按钮仍为 Send code；对照步骤已验证“首次完全未发送”会被正常拒绝。
+
+![新尝试没有发送验证码](assets/sms-replay-before.png)
+
+**提交后：旧记录导致认证。** 页面出现 My account。网络观测显示本轮没有新的 `auth.send_code`，因此不是截图遗漏了重发操作。
+
+![复用旧尝试验证码仍成功登录](assets/sms-replay-actual.png)
+
+该组合覆盖的是“遗留记录仍存在”这一分支，与只在全新上下文输入固定验证码的 baseline 不同。

@@ -1,17 +1,21 @@
-## Failures exposed
+## Problem and test coverage
 
-This PR adds three Team 07 Ctrip test cases with reproduction steps, requirement references, baseline differences, screenshots, and a UI-only automation script:
+Team 07 (张宇涵、史浩廷、雷博琛) combines three branches into eight distinct Ctrip test cases, preserving source history and evidence. Duplicate return-date and airport-link cases are counted once.
 
-- [WB-07-01: SMS code reused across login attempts](applications/ctrip/test/team-07/white-box-01.md): after SMS login, logout and reload, a new attempt authenticates with the previous code without sending a new code (REQ-1.4 / REQ-1.13 / REQ-1.8).
-- [WB-07-02: payment countdown increases after filtering](applications/ctrip/test/team-07/white-box-02.md): switching the same order from All orders to Pending payment restarts its displayed duration from the cached value (REQ-4.2 / REQ-4.4).
-- [BB-07-01: stale return date after departure changes](applications/ctrip/test/team-07/black-box-01.md): changing departure from July 21 to July 26 after choosing a July 25 return retains the reversed dates and shows -1 days without validation (REQ-2.3).
+- [SMS-code replay](applications/ctrip/test/team-07/white-box-01.md): a fresh login attempt accepts an old code after logout without Send code.
+- [Countdown reset](applications/ctrip/test/team-07/white-box-02.md): filtering the same unpaid order increases its remaining duration.
+- [Stale fare / edited date](applications/ctrip/test/team-07/01-booking-date.md): an existing July-21 JD5162 card opens a July-22 booking.
+- [Reversed return date](applications/ctrip/test/team-07/black-box-01.md): changing departure beyond the selected return yields -1 days without validation.
+- [Past date in monthly fares](applications/ctrip/test/team-07/03-monthly-fares.md): July 18 is disabled at home but selectable in Monthly fares.
+- [Newly paid order missing from vouchers](applications/ctrip/test/team-07/white-box-04-voucher-eligibility.md): an equivalent eligible seed is visible while the newly paid order is omitted.
+- [Contact feedback region](applications/ctrip/test/team-07/white-box-03-contact-validation.md): invalid-phone feedback appears in the submit section instead of Contact information.
+- [Airport link identity](applications/ctrip/test/team-07/black-box-02.md): Chongqing and Changchun route to Beijing. The expected city derives from link semantics; unspecified airport details are not asserted.
 
-## Validation
+## Evidence and validation
 
-- Tested implementation: `cfacdb1322043bbd3b34b90ac74ad65fef9595c7`.
-- Each new case independently reproduced 3/3 times: 9 requirement violations, 0 setup errors. The regression runner correctly exits 1 on the faulty implementation.
-- Relevant original baseline subset: 15/15 passed across REQ-1.4, REQ-1.8, REQ-1.13, REQ-2.3 and REQ-4.2.
-- Expected behavior is derived from the repository requirements; static reference screenshots provide context, not a live external differential run.
-- Only `applications/ctrip/test/team-07/` is added. Application source and baseline tests are unchanged.
+- Eight cases independently reproduced 3/3 times: 24 assertion violations, 0 setup errors. The regression runner exits 1 on the provided faulty implementation.
+- Expanded original baseline subset: 28 passed, 3 failed. Two voucher tests and one airport-bus test fail because the target omits the Record semantic identity their locators require. These original failures are documented, unchanged, and not counted as new tests.
+- Expected behavior is derived from repository requirements and fixtures, not a live external reference run.
+- Application source, requirements and baseline files are unchanged. Only `applications/ctrip/test/team-07/` is added/updated.
 
-[Team members, exact setup/run commands, and evidence index](applications/ctrip/test/team-07/README.md)
+[Team overview and exact commands](applications/ctrip/test/team-07/README.md) · [Merged analysis and qualifications](applications/ctrip/test/team-07/ANALYSIS.md) · [Source/deduplication manifest](applications/ctrip/test/team-07/assets/integration-manifest.json)

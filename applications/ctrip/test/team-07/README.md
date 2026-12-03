@@ -1,34 +1,49 @@
-# Ctrip · Team 07 · Fault-revealing tests
+# Ctrip · Team 07 · 三分支测试整合
 
-## 团队信息
+## 团队名单
 
-- 团队编号：07
-- 组长网站用户名：Moir_HH
-- Fork：Moir-Z/CS3604-software-testing
-- 组员：
-- 提交分支：`team-07/ctrip-fault-tests`
+张宇涵、史浩廷、雷博琛。组长网站用户名：Moir_HH。Fork：Moir-Z/CS3604-software-testing。
 
-## 提交用例
+整合分支：`team-07/ctrip-tests-integrated`，从 `main` 新建。先推送当前本地材料，再合并两个指定分支；应用源码、需求和 baseline 均保持原版本。
 
-| 用例 | 方法 | 需求 | 实际失败 | 独立复现 |
+## 八类独立问题
+
+| 编号与完整文档 | 方法 | 需求 | 关键实际结果 | 新环境复验 |
 | --- | --- | --- | --- | --- |
-| [white-box-01](white-box-01.md) | 白盒：验证状态跨尝试复用路径 | REQ-1.4、REQ-1.13、REQ-1.8 | 退出并重新打开登录后，没有重新发送验证码，仍能使用旧验证码登录 | 3/3 |
-| [white-box-02](white-box-02.md) | 白盒：列表重绘与计时路径 | REQ-4.2、REQ-4.4 | 切换订单标签后，同一订单剩余支付时间增加 | 3/3 |
-| [black-box-01](black-box-01.md) | 黑盒：日期边界与状态转换 | REQ-2.3 | 修改出发日后保留更早的返程日，显示 `-1 days` 且无校验提示 | 3/3 |
+| [WB-07-01：旧短信码跨尝试复用](white-box-01.md) | 白盒状态路径 | REQ-1.4、1.13、1.8 | 退出后新尝试未发送也认证成功 | 3/3 |
+| [WB-07-02：订单倒计时回涨](white-box-02.md) | 白盒重绘路径 | REQ-4.2、4.4 | 等待后切换筛选，同一订单计时增加 | 3/3 |
+| [WB-07-03：旧票价卡混入新日期](01-booking-date.md) | 白盒状态组合 | REQ-2.7、2.12 | 7 月 21 日 JD5162 卡片打开 7 月 22 日预订页 | 3/3 |
+| [BB-07-01：修改去程后保留逆序返程](black-box-01.md) | 黑盒边界、状态转换 | REQ-2.3 | 26 日出发、25 日返回，显示 -1 days | 3/3 |
+| [BB-07-03：月历接受过去日期](03-monthly-fares.md) | 黑盒入口一致性 | REQ-2.3、2.8 | 首页禁用的 7 月 18 日可从月历提交 | 3/3 |
+| [WB-07-05：新支付订单不在待报销中](white-box-04-voucher-eligibility.md) | 白盒生命周期 | REQ-8.3、3.9 | 新单已支付却缺失，相同资格种子单可见 | 3/3 |
+| [WB-07-04：联系人反馈区域错误](white-box-03-contact-validation.md) | 白盒校验分支 | REQ-3.5、3.8 | 手机号提示出现在提交区，指定校验区为空 | 3/3 |
+| [BB-07-02：机场城市链接跳错](black-box-02.md) | 黑盒导航、白盒映射 | REQ-9.2、9.3 | 重庆与长春都跳到北京，成都正常 | 3/3 |
 
-每条用例分别描述设计依据、需求、与 baseline 的差异、前置条件、手工复现步骤、预期、实际及证据。三条用例针对不同状态和不同根因；同一缺陷的三次重复不计为三条测试。
+每篇正式用例均包含设计依据、需求、baseline 差异、前置条件、复现步骤、预期与实际、内嵌截图及分析、准确执行命令。8 类是去重后的问题数，不将同一问题的多次执行、两个错误城市或不同来源截图重复计分。
 
-预期行为以 [requirements.yaml](../../requirements/requirements.yaml) 的文字契约为判定依据。参考目录的静态截图用于页面语境，不能单独证明动态状态转换；未对外部在线携程系统进行对照实测。
+**预期依据**：以仓库 [requirements.yaml](../../requirements/requirements.yaml) 及其声明的教学数据为准，未对独立在线参考系统实测。机场用例的目标城市来自链接语义推导，需求没有规定重庆、长春机场详情；其解释边界在用例和 [综合分析](ANALYSIS.md) 中明确保留，不将推导伪装为已验证参考行为。
 
-## 已执行验证
+## 合并来源与去重
 
-- 被测提交：`cfacdb1322043bbd3b34b90ac74ad65fef9595c7`。
-- 环境：Windows、Python 3.14.6、Node.js 24.14.1、Playwright 1.65.2、Chromium 159.0.8154.6，浏览器时区 Asia/Shanghai。
-- 三条新增用例各在独立浏览器上下文中执行 3 次，共 9 次需求断言失败；准备阶段错误 0 次。详见 [results.json](assets/results.json)。
-- 原始 baseline 中 REQ-1.4、REQ-1.8、REQ-1.13、REQ-2.3、REQ-4.2 五份文件的 15 条测试全部通过。详见 [baseline-summary.json](assets/baseline-summary.json)。这只是相关基线子集，并非全仓库测试结论。
-- 自动化仅通过公开 UI 建立登录、搜索和日期状态；没有注入 cookie、localStorage、sessionStorage 或数据库，没有拦截或改写业务响应，没有修改系统时钟。
-- 应用使用需求规定的固定业务日期 2026-07-19；计时用例等待真实流逝的 5 秒，不假定订单的固定有效时长。
-- 应用源码和 baseline 未修改。依赖、运行日志、数据库保留在 Git 忽略目录中。
+| 来源 | 提交 | 原始条数 | 处理 |
+| --- | --- | --- | --- |
+| 当前本地材料 | `412fc12` | 3 | 保留短信、倒计时、返程测试及最初证据 |
+| `codex/ctrip-requirement-tests` | `4d0e49e` | 4 | 加入旧票价卡、月历、机场分析；返程合并 |
+| `team-07/ctrip-tests` | `e247450` | 4 | 加入联系人、新支付订单；返程与机场合并 |
+
+11 条原始文档去重为 8 类问题；[02-round-trip.md](02-round-trip.md)、[04-airport-links.md](04-airport-links.md) 保留为合并索引。同名但不同内容的两个白盒测试另存为联系人与凭证文档。原始分支的所有截图和浏览器记录保留，详见 [integration-manifest.json](assets/integration-manifest.json)。
+
+## 验证结果
+
+- 应用源码基准：`cfacdb1322043bbd3b34b90ac74ad65fef9595c7`。
+- 整合后八类各执行 3 次：**24 次触发断言、0 次准备错误**，见 [integrated-results.json](assets/integrated-results.json)。退出码 1 表示测试揭露了错误，并非需求测试通过。
+- 扩大后的原始 baseline 子集：**28/31 通过，3 条失败**，见 [integrated-baseline-summary.json](assets/integrated-baseline-summary.json)。失败为两条凭证 Record 寻址与一条机场巴士 Record 寻址；未修改或隐藏失败，原因详见 [综合分析](ANALYSIS.md#原始-baseline-的三处失败)。
+- 初次本地验证的 9 次复现与 15 条通过的 baseline 是此前较小子集的历史记录，分别保留在 [results.json](assets/results.json) 和 [baseline-summary.json](assets/baseline-summary.json)，不与本轮结果混用。
+- 全部业务状态通过 UI 建立；API 只作观测。没有注入 cookie、浏览器存储、数据库或业务响应，没有修改系统时钟。凭证用例会在本地教学应用中创建并模拟支付新订单，种子订单不修改。
+
+## 测试环境
+
+本次：Windows、Python 3.14.6、Node.js 24.14.1、Playwright 1.65.2、Chromium 159.0.8154.6；时区 Asia/Shanghai。应用业务时钟固定 2026-07-19 08:00；倒计时等待真实时间，不假定固定有效期。两个来源分支自己的 Edge 截图与原始环境描述作为历史证据保留，不能冒充本次 Chromium 采集。
 
 ## 启动应用
 
@@ -39,11 +54,11 @@ Set-Location .\applications\ctrip
 .\start.bat --port auto --host 127.0.0.1
 ```
 
-保持该终端运行。以终端实际打印的 URL 为准，本次验证为 `http://127.0.0.1:3000`。启动器不会清空已有数据库；计时用例要求需求自带订单 `CTRIP20260721001` 仍为 Pending payment，且剩余时间超过 15 秒。脚本不会重置数据库或取消这个种子订单。
+打开启动器实际打印的 URL，本次为 `http://127.0.0.1:3000`。保持进程运行。启动器保留现有数据库；倒计时用例要求种子订单 `CTRIP20260721001` 仍待付款且剩余时间大于 15 秒。脚本不重置数据库。
 
-## 首次安装自动化依赖
+## 运行自动化
 
-在仓库根目录打开第二个 PowerShell 终端；以下运行文件均保存在仓库内：
+当前机器已安装本地依赖。若在新环境首次运行，在仓库根目录打开第二个 PowerShell 终端：
 
 ```powershell
 $runtime = Join-Path (Get-Location).Path '.local-runtime\team-07'
@@ -56,11 +71,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $runtime 'browsers'
 node (Join-Path $runtime 'node_modules\playwright\cli.js') install chromium
 ```
 
-当前机器已经完成上述安装，无需再次下载。
-
-## 运行复现脚本
-
-每次新开终端后，先在仓库根目录设置本地依赖路径：
+已经安装过时，每次新终端只需设置变量并运行：
 
 ```powershell
 $runtime = Join-Path (Get-Location).Path '.local-runtime\team-07'
@@ -71,41 +82,46 @@ $env:TMP = $env:TEMP
 node .\applications\ctrip\test\team-07\scripts\reproduce.cjs --base-url http://127.0.0.1:3000 --repeat 3
 ```
 
-将 `--base-url` 换成启动器实际打印的 URL。可加 `--headed` 显示浏览器，也可用 `--case sms-replay`、`--case countdown-reset` 或 `--case return-date` 单独运行。
+替换为实际 URL。默认把本轮报告写入 `assets/integrated-results.json`，首轮截图写入同目录；原始 `results.json` 不覆盖。可加 `--headed` 显示浏览器，或用 `--case` 单独运行以下任一标识：
 
-脚本保留正常的需求断言：**当前有缺陷的实现应返回退出码 1**，并打印 `REQUIREMENT-VIOLATION`；这表示成功揭露了需求违背，不是测试通过。退出码 2 表示环境或准备阶段错误；只有全部需求断言通过才返回 0。不要将断言改为接受错误行为来获得绿色结果。
-
-默认覆盖本组 `assets/results.json` 和首轮截图。若只想验证而保留提交证据，可额外指定：
-
-```powershell
-node .\applications\ctrip\test\team-07\scripts\reproduce.cjs --base-url http://127.0.0.1:3000 --repeat 3 --out .\.local-runtime\team-07\recheck
+```text
+sms-replay
+countdown-reset
+stale-booking-date
+return-date
+monthly-past-date
+paid-voucher
+contact-feedback
+airport-misrouting
 ```
 
-### 重跑相关 baseline 对照
+为保留提交截图，重跑可加 `--out .\.local-runtime\team-07\recheck`。退出码：0 为需求断言全通过，1 为观察到违背断言的行为，2 为环境或准备阶段错误。不要修改断言去接受目标系统的错误行为。
 
-使用上面的同一终端和环境变量：
+### 原始 baseline 对照
+
+沿用上述环境变量：
 
 ```powershell
 $env:BASE_URL = 'http://127.0.0.1:3000'
 node .\.local-runtime\team-07\node_modules\@playwright\test\cli.js test --config .\applications\ctrip\test\team-07\scripts\baseline.config.cjs
 ```
 
-该配置只选择上文列出的 15 条原始测试，报告输出到 `.local-runtime/team-07/`，不会改写 baseline 文件。调整 BASE_URL 以匹配服务器实际地址。
+配置选取相关的 31 条原始测试，输出到 `.local-runtime/team-07/`。本版存在前述 3 条原始失败，预期该对照命令返回非零。范围不是全仓库测试。
 
-## 提交 PR
+## 截图分析示例
 
-先补齐本页组员信息并检查截图、用例文档，然后在仓库根目录执行：
+联系人用例中的字段区域与实际提示落点分开展示，详细步骤、区域计数和完整页面在对应文档中：
 
-```powershell
-git status --short
-git add applications/ctrip/test/team-07
-git commit -m "test(ctrip): add Team 07 fault-revealing cases"
-git push -u origin team-07/ctrip-fault-tests
-```
+![联系人区域没有提示](assets/contact-feedback-contact-region.png)
 
-向 `code-philia/CS3604-software-testing` 的 `main` 分支发起 PR。
+![联系人提示实际出现在提交区域](assets/contact-feedback-submit-region.png)
 
-- 标题：`[Ctrip][Team 07] Add fault-revealing tests`
-- 正文：[PR_BODY.md](PR_BODY.md)
+## 提交信息
+
+- 分支：`team-07/ctrip-tests-integrated`
+- PR 标题：`[Ctrip][Team 07] Add fault-revealing tests`
+- PR 正文：[PR_BODY.md](PR_BODY.md)
+- 上游目标：`code-philia/CS3604-software-testing` 的 `main`
 - 截止：2026 年 12 月 3 日 24:00，北京时间。
 
+提交内容限于本组目录，包含测试、分析与证据；不包含依赖、构建输出、运行数据库或应用修复。
